@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\{{name}}Request;
+use App\Repositories\{{name}}Repository;
+use App\Traits\BaseController;
+use Illuminate\Http\Request;
+
+class {{name}}Controller extends Controller
+{
+    use BaseController;
+    public function __construct(Request $request, {{name}}Repository $repository)
+    {
+        $this->request = new {{name}}Request($request->all());
+        $this->repository = $repository;
+        $this->boot();
+    }
+}

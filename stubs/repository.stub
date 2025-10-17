@@ -1,0 +1,16 @@
+<?php
+
+namespace App\Repositories;
+
+use App\Models\{{name}};
+use App\Traits\BaseDatatable;
+use App\Traits\BaseRepository;
+
+class {{name}}Repository
+{
+    use BaseRepository, BaseDatatable;
+    public function __construct({{name}} $model)
+    {
+        $this->model = $model;
+    }
+}
