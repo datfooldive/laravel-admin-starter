@@ -24,5 +24,15 @@ class CategoryPermissionSeeder extends Seeder
             permissions: ['crud', 'login_as'],
             assignTo: ['admin'],
         );
+        $seeder->permission->add(
+            category: 'categories',
+            permissions: ['crud'],
+            assignTo: ['user', 'admin'],
+        );
+        $seeder->permission->add(
+            category: 'product',
+            permissions: ['crud'],
+            assignTo: ['user', 'admin'],
+        );
     }
 }

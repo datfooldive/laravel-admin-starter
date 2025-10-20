@@ -21,6 +21,19 @@ class MenuSeeder extends Seeder
             'icon' => 'fas fa-fw fa-home',
         ]);
         $seeder->menu->add([
+            'header' => 'Master Data',
+        ]);
+        $seeder->menu->add([
+            'text' => 'Categories',
+            'route' => 'categories.index',
+            'icon' => 'fas fa-fw fa-tags',
+        ]);
+        $seeder->menu->add([
+            'text' => 'Product',
+            'route' => 'product.index',
+            'icon' => 'fas fa-fw fa-box',
+        ]);
+        $seeder->menu->add([
             'header' => 'Administration',
             'role' => ['superadmin', 'admin']
         ]);
@@ -46,10 +59,9 @@ class MenuSeeder extends Seeder
         $seeder->menu->add([
             'text' => 'Menu',
             'route' => 'menu.index',
-            'icon' => 'fas fa-fw fa-list',
+            'icon' => 'fas fa-fw fa-bars',
             'role' => 'superadmin',
         ]);
-
         Cache::forget('menus');
     }
 }

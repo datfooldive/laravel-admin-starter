@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\CategoriesController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
@@ -15,6 +17,15 @@ Route::post('/logout', [UserController::class, 'logoutAs'])->name('logout');
 Route::group(['middleware' => ['auth']], function () {
     Route::middleware(['can:view_dashboard'])->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    });
+
+    Route::middleware('can:view_categories')->group(function () {
+        Route::resource('categories', CategoriesController::class);
+    });
+
+    Route::middleware('can:view_product')->group(function () {
+        Route::get('product/export', [ProductController::class, 'export'])->name('product.export');
+        Route::resource('product', ProductController::class);
     });
 
     Route::middleware(['role:superadmin'])->group(function () {
