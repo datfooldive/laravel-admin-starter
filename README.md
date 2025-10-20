@@ -1,61 +1,137 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Admin Starter
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <a href="https://laravel.com" target="_blank">
+    <img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo">
+  </a>
 </p>
 
-## About Laravel
+<p align="center">
+  A feature-rich, ready-to-use admin panel built on Laravel. It comes with pre-built functionalities for user management, role-based access control (RBAC), dynamic menu management, and an automatic CRUD generator to kickstart your projects.
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+> [!NOTE]
+> This project was initially created for personal use, but feel free to use and modify it for your own purposes.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## About The Project
 
-## Learning Laravel
+Laravel Admin Starter is a starter kit for building admin panels with Laravel. It provides a solid foundation with essential features already built-in, allowing you to focus on developing your application's unique features.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Built With
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+* [Laravel](https://laravel.com/)
+* [AdminLTE](https://adminlte.io/)
+* [Spatie Laravel Permission](https://spatie.be/docs/laravel-permission/v6/introduction)
+* [Maatwebsite/Laravel-Excel](https://docs.laravel-excel.com/3.1/getting-started/)
+* [Yajra Datatables](https://yajrabox.com/docs/laravel-datatables/master/installation) (via AdminLTE)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Core Features
 
-## Laravel Sponsors
+- **Authentication**: Secure login system.
+- **User Management**: CRUD operations for users.
+- **Role & Permission Management**: Control user access with roles and permissions, powered by `spatie/laravel-permission`.
+- **Dynamic Menu**: Menus are dynamically generated and filtered based on user roles.
+- **Automatic CRUD Generator**: A powerful `make:crud` command to generate complete CRUD operations (Controller, Model, Repository, Request, Views, and Migration) for any resource.
+- **Datatables**: Server-side datatables for efficient data presentation.
+- **Export Data**: Export data to Excel files.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Getting Started
 
-### Premium Partners
+### Prerequisites
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- PHP >= 8.2
+- Composer
+- Node.js & NPM
+
+### Installation
+
+1. **Clone the repository**
+   ```sh
+   git clone https://github.com/your_username/laravel-core.git
+   ```
+2. **Install dependencies**
+   ```sh
+   composer install
+   npm install
+   ```
+3. **Setup environment**
+   - Copy `.env.example` to `.env`
+     ```sh
+     cp .env.example .env
+     ```
+   - Generate application key
+     ```sh
+     php artisan key:generate
+     ```
+4. **Configure your database** in the `.env` file.
+5. **Run migrations**
+   ```sh
+   php artisan migrate
+   ```
+6. **Seed Core Data**
+   Run this command to seed the database with essential data like roles, permissions, and menus.
+   ```sh
+   php artisan core:seed
+   ```
+7. **Create Super Admin (Production)**
+   For a production environment, it is recommended to create a super admin user manually:
+   ```sh
+   php artisan app:create-super-admin
+   ```
+   > **Note for Development:** For development purposes, you can use the `UserSeeder` to create a set of default users (superadmin, admin, and user). **This is not recommended for production.**
+   > ```sh
+   > php artisan db:seed --class=UserSeeder
+   > ```
+8. **Build assets**
+   ```sh
+   npm run build
+   ```
+9. **Run the development server**
+   ```sh
+   php artisan serve
+   ```
+
+## Usage
+
+### Automatic CRUD Generation
+
+To generate a new CRUD for a resource (e.g., `Book`), run the following command:
+
+```sh
+php artisan make:crud Book
+```
+
+This will generate the following files:
+- `app/Http/Controllers/BookController.php`
+- `app/Models/Book.php`
+- `app/Repositories/BookRepository.php`
+- `app/Http/Requests/BookRequest.php`
+- `database/migrations/..._create_books_table.php`
+- `resources/views/book/` (index, create, edit, form, action blade files)
+
+After running the command, you will need to:
+1.  Define the schema in the generated migration file.
+2.  Define the validation rules in `app/Http/Requests/BookRequest.php`.
+3.  Define the form fields in `resources/views/book/form.blade.php`.
+4.  Add the new route to `routes/web.php`.
+5.  Add the menu item in the `menus` table in your database.
+
+### Core Data Seeding
+
+If you modify the core seeder files (`CategoryPermissionSeeder`, `MenuSeeder`, `RoleSeeder`), you must run the `core:seed` command again to apply the changes.
+
+```sh
+php artisan core:seed
+```
 
 ## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Feel free to contribute to this project. Any contributions you make are **greatly appreciated**.
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Please open an issue or submit a pull request for any changes.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
