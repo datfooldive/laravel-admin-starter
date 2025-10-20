@@ -22,10 +22,9 @@ Laravel Admin Starter is a starter kit for building admin panels with Laravel. I
 ### Built With
 
 * [Laravel](https://laravel.com/)
-* [AdminLTE](https://adminlte.io/)
+* [Laravel AdminLTE](https://jeroennoten.github.io/Laravel-AdminLTE)
 * [Spatie Laravel Permission](https://spatie.be/docs/laravel-permission/v6/introduction)
 * [Maatwebsite/Laravel-Excel](https://docs.laravel-excel.com/3.1/getting-started/)
-* [Yajra Datatables](https://yajrabox.com/docs/laravel-datatables/master/installation) (via AdminLTE)
 
 ## Core Features
 
@@ -36,6 +35,7 @@ Laravel Admin Starter is a starter kit for building admin panels with Laravel. I
 - **Automatic CRUD Generator**: A powerful `make:crud` command to generate complete CRUD operations (Controller, Model, Repository, Request, Views, and Migration) for any resource.
 - **Datatables**: Server-side datatables for efficient data presentation.
 - **Export Data**: Export data to Excel files.
+- **Repository Pattern**: Implements the repository pattern for data abstraction.
 
 ## Getting Started
 
@@ -49,7 +49,7 @@ Laravel Admin Starter is a starter kit for building admin panels with Laravel. I
 
 1. **Clone the repository**
    ```sh
-   git clone https://github.com/your_username/laravel-core.git
+   git clone https://github.com/datfooldive/laravel-admin-starter.git
    ```
 2. **Install dependencies**
    ```sh
@@ -125,6 +125,10 @@ If you modify the core seeder files (`CategoryPermissionSeeder`, `MenuSeeder`, `
 ```sh
 php artisan core:seed
 ```
+
+## Author
+
+- **datfooldive** - [https://github.com/datfooldive](https://github.com/datfooldive)
 
 ## Contributing
 
